@@ -1,29 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 
-const SEED_WISHES = [
-  {
-    id: 'seed-1',
-    name: 'Gia đình Bác Hùng',
-    message: 'Chúc hai cháu Xuân Giang & Kiều Chinh trăm năm hòa hợp, đầu bạc răng long, cùng nhau xây đắp tổ ấm ngập tràn hạnh phúc và tiếng cười! 💕',
-    side: 'trai',
-    createdAt: 'Hôm qua',
-  },
-  {
-    id: 'seed-2',
-    name: 'Dì Thu Trang',
-    message: 'Mừng ngày vui của hai cháu! Chúc cô dâu Kiều Chinh luôn rạng ngời, chú rể Xuân Giang vững vàng chở che cho gia đình nhỏ. Hẹn gặp cả nhà ngày 27 & 28/12 nhé! 🌸',
-    side: 'gai',
-    createdAt: 'Hôm qua',
-  },
-  {
-    id: 'seed-3',
-    name: 'Hội Bạn Thân',
-    message: 'Chúc Xuân Giang & Kiều Chinh trăm năm hạnh phúc, sớm đón tin vui nha! 🎉🥂',
-    side: 'chung',
-    createdAt: 'Vừa xong',
-  },
-];
 
 export const RsvpModal = ({ isOpen, onClose, scriptUrl, defaultGuestName = '' }) => {
   const [name, setName] = useState(defaultGuestName);
@@ -206,7 +183,7 @@ export const RsvpModal = ({ isOpen, onClose, scriptUrl, defaultGuestName = '' })
 };
 
 export const WishesModal = ({ isOpen, onClose, scriptUrl }) => {
-  const [wishes, setWishes] = useState(SEED_WISHES);
+  const [wishes, setWishes] = useState([]);
   const [name, setName] = useState('');
   const [message, setMessage] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -216,7 +193,7 @@ export const WishesModal = ({ isOpen, onClose, scriptUrl }) => {
     fetch(scriptUrl)
       .then((r) => r.json())
       .then((json) => {
-        if (json?.status === 'success' && Array.isArray(json.data) && json.data.length > 0) {
+        if (json?.status === 'success' && Array.isArray(json.data)) {
           setWishes(json.data);
         }
       })
@@ -293,15 +270,21 @@ export const WishesModal = ({ isOpen, onClose, scriptUrl }) => {
         </form>
 
         <div className="hydo-wishes-list">
-          {wishes.map((w, idx) => (
-            <div key={w.id || idx} className="hydo-wish-item">
-              <div className="hydo-wish-head">
-                <strong>{w.name}</strong>
-                <span>{w.createdAt || 'Vừa xong'}</span>
+          {wishes.length === 0 ? (
+            <p className="hydo-modal-sub" style={{ textAlign: 'center', margin: '10px 0 0' }}>
+              Chưa có lời chúc nào. Hãy là người đầu tiên gửi lời chúc phúc!
+            </p>
+          ) : (
+            wishes.map((w, idx) => (
+              <div key={w.id || idx} className="hydo-wish-item">
+                <div className="hydo-wish-head">
+                  <strong>{w.name}</strong>
+                  <span>{w.createdAt || 'Vừa xong'}</span>
+                </div>
+                <p className="hydo-wish-msg">{w.message}</p>
               </div>
-              <p className="hydo-wish-msg">{w.message}</p>
-            </div>
-          ))}
+            ))
+          )}
         </div>
       </div>
     </div>,
