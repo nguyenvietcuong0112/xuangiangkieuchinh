@@ -118,7 +118,7 @@ export const DEFAULT_INVITATION_DATA = {
    * { id: 1, url: process.env.PUBLIC_URL + '/photos/anh-1.jpg', title: 'Xuân Giang & Kiều Chinh' },
    */
   gallery: [],
-  musicUrl: 'https://www.youtube.com/watch?v=E1FzUaZsdGk',
-  songTitle: 'Dắt Anh Về Nhà - ICM x Thoại Nghi x Trung Đức',
+  musicUrl: 'https://www.youtube.com/watch?v=IOe0tNoUGv8',
+  songTitle: 'Em Đồng Ý (I Do) - Đức Phúc x 911',
   wishesScriptUrl: '',
 };

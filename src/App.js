@@ -21,7 +21,7 @@ function App() {
         onToggleAudio={() => setAudioPlaying((prev) => !prev)}
       />
 
-      {/* Background Wedding Music Player ("Dắt Anh Về Nhà") */}
+      {/* Background Wedding Music Player ("Em Đồng Ý (I Do)") */}
       <AudioPlayer
         isPlaying={audioPlaying}
         musicUrl={DEFAULT_INVITATION_DATA.musicUrl}
