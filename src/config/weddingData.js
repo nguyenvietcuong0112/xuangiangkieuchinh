@@ -120,5 +120,5 @@ export const DEFAULT_INVITATION_DATA = {
   gallery: [],
   musicUrl: 'https://www.youtube.com/watch?v=IOe0tNoUGv8',
   songTitle: 'Em Đồng Ý (I Do) - Đức Phúc x 911',
-  wishesScriptUrl: '',
+  wishesScriptUrl: 'https://script.google.com/macros/s/AKfycbxlF1KbkBppslsn0ZgxU_s3ihqagAz_jVZ5mTZrUBIruKSuj7daUhxpbdAUDwuYbRY4/exec',
 };
