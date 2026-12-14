@@ -1530,11 +1530,14 @@ body.is-invitation-mode textarea {
 }
 
 .hydo-gift-info-box img {
-  width: 180px;
-  height: 180px;
+  display: block;
+  width: 220px;
+  height: auto;
+  max-height: 270px;
   object-fit: contain;
-  border-radius: 10px;
-  margin-bottom: 12px;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  margin: 0 auto 12px;
 }
 
 .hydo-gift-info-box p {

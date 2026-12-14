@@ -343,16 +343,28 @@ export const GiftModal = ({ isOpen, onClose, groom, bride }) => {
           <p>STK: <strong>{person?.accountNumber || 'Đang cập nhật'}</strong></p>
           {person?.accountName && <p>Chủ TK: {person.accountName}</p>}
 
-          {person?.accountNumber && (
-            <button
-              type="button"
-              className="hydo-coral-btn"
-              onClick={handleCopy}
-              style={{ marginTop: 12 }}
-            >
-              {copied ? '✓ Đã sao chép STK' : '📋 Sao chép số tài khoản'}
-            </button>
-          )}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: 12, alignItems: 'center' }}>
+            {person?.accountNumber && (
+              <button
+                type="button"
+                className="hydo-coral-btn"
+                onClick={handleCopy}
+                style={{ width: '100%' }}
+              >
+                {copied ? '✓ Đã sao chép STK' : '📋 Sao chép số tài khoản'}
+              </button>
+            )}
+            {person?.qrUrl && (
+              <a
+                href={person.qrUrl}
+                download={`VietQR_${person.accountName || person.shortName}.jpg`}
+                className="hydo-album-btn"
+                style={{ width: '100%', justifyContent: 'center', textDecoration: 'none' }}
+              >
+                📥 Tải mã QR về máy
+              </a>
+            )}
+          </div>
         </div>
       </div>
     </div>,
