@@ -20,8 +20,9 @@
   --font-quicksand: 'Quicksand', 'Inter', sans-serif;
   --font-display-serif: 'Viaoda Libre', 'Cormorant Garamond', Georgia, serif;
   --font-serif: 'Cormorant Garamond', Georgia, serif;
-  --font-calligraphy: 'Imperial Script', cursive;
-  --font-hand: 'Sacramento', cursive;
+  --font-calligraphy: 'Alex Brush', 'Dancing Script', cursive;
+  --font-poem: 'Dancing Script', cursive;
+  --font-hand: 'Alex Brush', 'Dancing Script', cursive;
   --font-thankyou: 'Just Me Again Down Here', cursive;
 }
 
@@ -177,12 +178,12 @@ body.is-invitation-mode textarea {
 
 .hydo-save-title {
   font-family: var(--font-calligraphy);
-  font-size: 42px;
+  font-size: 40px;
   font-weight: 400;
   letter-spacing: 0.01em;
   color: #16161b;
   margin: 0;
-  line-height: 1.08;
+  line-height: 1.12;
 }
 
 .hydo-save-meta {
@@ -208,10 +209,10 @@ body.is-invitation-mode textarea {
   margin-bottom: 12px;
   padding-left: 8px;
   font-family: var(--font-calligraphy);
-  font-size: 32px;
+  font-size: 31px;
   font-weight: 400;
   color: #16161b;
-  line-height: 1.2;
+  line-height: 1.25;
 }
 
 .hydo-couple-line .hydo-amp {
@@ -711,9 +712,9 @@ body.is-invitation-mode textarea {
 .hydo-hand-script {
   font-family: var(--font-hand);
   color: var(--hd-red);
-  font-size: 36px;
+  font-size: 30px;
   font-weight: 400;
-  line-height: 1.15;
+  line-height: 1.25;
 }
 
 .hydo-script-right {
@@ -745,10 +746,10 @@ body.is-invitation-mode textarea {
   margin-top: 22px;
   padding: 0 8px;
   text-align: center;
-  font-family: var(--font-calligraphy);
-  font-size: 26px;
-  font-weight: 400;
-  line-height: 1.48;
+  font-family: var(--font-poem);
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.62;
   color: var(--hd-red);
 }
 
@@ -930,9 +931,9 @@ body.is-invitation-mode textarea {
   right: 16px;
   bottom: 44px;
   font-family: var(--font-hand);
-  font-size: 38px;
+  font-size: 32px;
   font-weight: 400;
-  line-height: 1.05;
+  line-height: 1.15;
   color: var(--hd-red);
   text-align: left;
   pointer-events: none;
@@ -1043,9 +1044,9 @@ body.is-invitation-mode textarea {
   left: 16px;
   top: 26%;
   font-family: var(--font-hand);
-  font-size: 38px;
+  font-size: 32px;
   font-weight: 400;
-  line-height: 1.15;
+  line-height: 1.22;
   color: var(--hd-red);
   pointer-events: none;
   z-index: 2;
