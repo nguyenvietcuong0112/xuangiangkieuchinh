@@ -113,11 +113,22 @@ export const DEFAULT_INVITATION_DATA = {
     },
   },
   /**
-   * Danh sách ảnh cưới (tạm để trống, sau này thêm ảnh vào `public/photos/` và khai báo tại đây):
-   * Ví dụ:
-   * { id: 1, url: process.env.PUBLIC_URL + '/photos/anh-1.jpg', title: 'Xuân Giang & Kiều Chinh' },
+   * Danh sách 12 ảnh cưới Xuân Giang & Kiều Chinh (đã tối ưu kích thước web)
    */
-  gallery: [],
+  gallery: [
+    { id: 1, url: process.env.PUBLIC_URL + '/photos/DSC07022.jpg', title: 'Nhà Có Hỷ — Xuân Giang & Kiều Chinh' },
+    { id: 2, url: process.env.PUBLIC_URL + '/photos/DSC07210.jpg', title: 'Khu Vườn Hạnh Phúc' },
+    { id: 3, url: process.env.PUBLIC_URL + '/photos/DSC06836.jpg', title: 'Chung Đôi Hạnh Phúc' },
+    { id: 4, url: process.env.PUBLIC_URL + '/photos/DSC06922.jpg', title: 'Duyên Lành Bên Hoa Sen' },
+    { id: 5, url: process.env.PUBLIC_URL + '/photos/DSC07130.jpg', title: 'Ánh Nhìn Yêu Thương' },
+    { id: 6, url: process.env.PUBLIC_URL + '/photos/DSC07263.jpg', title: 'Bên Hồ Súng Xanh' },
+    { id: 7, url: process.env.PUBLIC_URL + '/photos/DSC07394.jpg', title: 'Sánh Bước Bên Nhau' },
+    { id: 8, url: process.env.PUBLIC_URL + '/photos/DSC07666.jpg', title: 'Khoảnh Khắc Thanh Xuân' },
+    { id: 9, url: process.env.PUBLIC_URL + '/photos/DSC07894.jpg', title: 'Tay Trong Tay' },
+    { id: 10, url: process.env.PUBLIC_URL + '/photos/DSC07709.jpg', title: 'Nụ Cười Rạng Rỡ' },
+    { id: 11, url: process.env.PUBLIC_URL + '/photos/DSC06885.jpg', title: 'Song Hỷ Cát Tường' },
+    { id: 12, url: process.env.PUBLIC_URL + '/photos/DSC07970.jpg', title: 'Niềm Vui Ngập Tràn' },
+  ],
   musicUrl: 'https://www.youtube.com/watch?v=IOe0tNoUGv8',
   songTitle: 'Em Đồng Ý (I Do) - Đức Phúc x 911',
   wishesScriptUrl: 'https://script.google.com/macros/s/AKfycbxlF1KbkBppslsn0ZgxU_s3ihqagAz_jVZ5mTZrUBIruKSuj7daUhxpbdAUDwuYbRY4/exec',

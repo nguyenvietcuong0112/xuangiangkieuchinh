@@ -145,6 +145,7 @@ const WeddingInvitationView = ({
           src={photo.url}
           alt={photo.title || altText}
           className={imgClassName}
+          loading={slotIdx === 0 ? 'eager' : 'lazy'}
         />
       );
     }
@@ -674,7 +675,7 @@ const WeddingInvitationView = ({
             <div className="hydo-finale-note">
               Đã lâu không gặp,<br />hẹn nhau trong ngày<br />cưới nhé!
             </div>
-            <div className="hydo-photo-card hydo-ratio-34" onClick={() => openPhotoIfExists(11)}>
+            <div className="hydo-photo-card hydo-ratio-43" onClick={() => openPhotoIfExists(11)}>
               {renderPhotoSlot(11, 'Xuân Giang & Kiều Chinh')}
             </div>
           </div>
