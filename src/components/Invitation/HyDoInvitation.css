@@ -172,7 +172,7 @@ body.is-invitation-mode textarea {
    1. SAVE THE DATE HERO
    ========================================================= */
 .hydo-hero {
-  padding: 24px 24px 18px;
+  padding: 16px 22px 12px;
   position: relative;
 }
 
@@ -222,13 +222,13 @@ body.is-invitation-mode textarea {
 
 .hydo-hero-photo-stage {
   position: relative;
-  width: 84%;
+  width: 82%;
   margin: 0 auto 0 12px;
 }
 
 .hydo-hero-photo-frame {
   width: 100%;
-  aspect-ratio: 3 / 4.25;
+  aspect-ratio: 3 / 3.95;
   overflow: hidden;
   background: #f3f4f6;
   box-shadow: 0 5px 14px rgba(0, 0, 0, 0.25);
@@ -324,7 +324,7 @@ body.is-invitation-mode textarea {
    2. PARENTS & FORMAL CEREMONY ANNOUNCEMENT
    ========================================================= */
 .hydo-formal-section {
-  padding: 20px 24px 30px;
+  padding: 14px 22px 20px;
   text-align: center;
 }
 
@@ -333,7 +333,7 @@ body.is-invitation-mode textarea {
   grid-template-columns: 1fr 1fr;
   gap: 14px;
   text-align: left;
-  margin-bottom: 26px;
+  margin-bottom: 18px;
   padding: 0 4px;
 }
 
@@ -514,7 +514,8 @@ body.is-invitation-mode textarea {
 .hydo-calendar-bleed {
   position: relative;
   width: 100%;
-  min-height: 540px;
+  min-height: 310px;
+  padding-bottom: 22px;
   overflow: hidden;
   background: linear-gradient(160deg, #3c464f 0%, #2b333b 55%, #1e242a 100%);
 }
@@ -628,6 +629,12 @@ body.is-invitation-mode textarea {
   margin-bottom: 4px;
 }
 
+.hydo-hearts-row.align-center {
+  justify-content: center;
+  margin-top: 6px;
+  margin-bottom: 2px;
+}
+
 /* Asymmetric 2-photo stagger */
 .hydo-stagger-pair {
   display: grid;
@@ -724,7 +731,7 @@ body.is-invitation-mode textarea {
 
 /* Featured Portrait + Verse + 4 Red Countdown Boxes */
 .hydo-countdown-section {
-  padding: 20px 20px 28px;
+  padding: 16px 20px 20px;
 }
 
 .hydo-countdown-photo {
@@ -755,10 +762,9 @@ body.is-invitation-mode textarea {
 
 .hydo-countdown-boxes {
   display: flex;
-  justify-content: flex-end;
+  justify-content: center;
   gap: 12px;
   margin-top: 16px;
-  padding-right: 6px;
 }
 
 .hydo-cd-box {
@@ -792,7 +798,7 @@ body.is-invitation-mode textarea {
    6. TIMELINE SECTION (From User Sample + HyDo Clean Style)
    ========================================================= */
 .hydo-timeline-section {
-  padding: 26px 20px 30px;
+  padding: 18px 20px 20px;
 }
 
 .hydo-timeline-heading {
@@ -1080,7 +1086,59 @@ body.is-invitation-mode textarea {
 
 .hydo-album-btn-wrap {
   text-align: center;
-  padding: 12px 20px 26px;
+  padding: 12px 20px 18px;
+}
+
+/* Compact Album Section Right After Timeline */
+.hydo-album-section {
+  padding: 18px 16px 10px;
+}
+
+.hydo-album-header {
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+.hydo-album-title {
+  font-family: var(--font-display-serif);
+  font-size: 26px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: #1f1f27;
+  margin: 0;
+}
+
+.hydo-album-sub {
+  font-family: var(--font-hand);
+  font-size: 26px;
+  color: var(--hd-red);
+  margin-top: 2px;
+}
+
+.hydo-album-bento {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hydo-album-top-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.hydo-album-wide {
+  aspect-ratio: 16 / 10;
+}
+
+.hydo-album-grid3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.hydo-ratio-square {
+  aspect-ratio: 1 / 1;
 }
 
 .hydo-album-btn {

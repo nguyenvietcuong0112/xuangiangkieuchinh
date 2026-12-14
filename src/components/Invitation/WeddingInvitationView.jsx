@@ -5,8 +5,6 @@ import {
   OrnamentDivider,
   OutlineHeartsRow,
   HeartCircleSvg,
-  BotanicalBranchTape,
-  DualHeartsIcon,
   GiftBoxIllustration,
   ThankYouCoupleIllustration,
 } from './HyDoIllustrations';
@@ -20,8 +18,8 @@ import './HyDoInvitation.css';
 
 /**
  * WeddingInvitationView:
- * Giao diện "Hỷ Đỏ Nền Trắng" (ngaychungdoi.com/mau-thiep/chi-tiet/canvas/eiyxeqlj93lr)
- * dành riêng cho Xuân Giang & Kiều Chinh (27–28.12.2026).
+ * Giao diện "Hỷ Đỏ Nền Trắng" gọn gàng theo preview cho Xuân Giang & Kiều Chinh (27–28.12.2026).
+ * Bố cục: Save the date Hero → Nhà Trai/Gái & Lễ Thành Hôn → Lịch → Thơ & Đếm ngược → Timeline → Album Ảnh → RSVP → Hộp Quà → Thank You.
  */
 const WeddingInvitationView = ({
   invitationData,
@@ -136,7 +134,6 @@ const WeddingInvitationView = ({
     if (el) el.scrollIntoView({ behavior: 'smooth' });
   };
 
-  // Hiển thị ảnh nếu có trong gallery, hoặc khung chờ sạch đẹp để sau này thêm ảnh
   const renderPhotoSlot = (slotIdx, altText, imgClassName = '') => {
     const photo = gallery[slotIdx];
     if (photo && photo.url) {
@@ -166,6 +163,7 @@ const WeddingInvitationView = ({
   };
 
   const calendarPhoto = gallery[1]?.url;
+  const gridIndices = [5, 6, 7, 8, 9, 10, 11, 1, 0];
 
   return (
     <div className="hydo-public-root">
@@ -261,7 +259,7 @@ const WeddingInvitationView = ({
               {renderPhotoSlot(0, `${groom.shortName} & ${bride.shortName}`, 'hydo-hero-img')}
             </div>
 
-            {/* Ngày cưới viết tay đỏ đè mép phải ảnh */}
+            {/* Ngày cưới đỏ đè mép phải ảnh */}
             <div className="hydo-side-date-overlay" data-aos="fade-in" data-aos-delay="260">
               <span>28</span>
               <span className="slash">/</span>
@@ -278,7 +276,7 @@ const WeddingInvitationView = ({
 
           {/* Chữ Hỷ đỏ + INVITATION + Đường kẻ trang trí */}
           <div className="hydo-invitation-emblem" data-aos="fade-up">
-            <SongHyIcon size={40} color="#A62121" />
+            <SongHyIcon size={36} color="#A62121" />
             <div className="hydo-invitation-word">INVITATION</div>
             <OrnamentDivider />
           </div>
@@ -355,21 +353,7 @@ const WeddingInvitationView = ({
         </section>
 
         {/* ===================================================
-            3. THƯ NGỎ
-           =================================================== */}
-        <section className="hydo-letter-section" data-aos="fade-up">
-          <p>Hi- bạn thân mến-</p>
-          <p>Ngày cưới của chúng mình đã bước vào đếm ngược rồi-</p>
-          <p>Từng nghĩ hôn lễ chỉ là một thông báo, nhưng giờ mới hiểu,</p>
-          <p>đó là dịp hiếm hoi được gặp nhau, là sự ủng hộ và yêu</p>
-          <p>thương không tính toán.</p>
-          <p>Cuộc đời có hơn ba vạn ngày, thật hạnh phúc khi trong</p>
-          <p>một ngày như thế, bạn đến vì chúng mình.</p>
-          <p className="hydo-letter-closing">Đã lâu không gặp, hẹn nhau trong ngày cưới nhé!</p>
-        </section>
-
-        {/* ===================================================
-            4. LỊCH THÁNG 12 / 2026 (KHOANH TIM NGÀY 27 & 28)
+            3. LỊCH THÁNG 12 / 2026 (GỌN, KHOANH TIM NGÀY 27 & 28)
            =================================================== */}
         <section className="hydo-calendar-bleed" id="calendar" data-aos="fade-in">
           {calendarPhoto && (
@@ -377,6 +361,7 @@ const WeddingInvitationView = ({
               src={calendarPhoto}
               alt="Lịch tháng 12 năm 2026"
               className="hydo-calendar-bg-img"
+              loading="lazy"
             />
           )}
           <div className="hydo-calendar-scrim" />
@@ -412,49 +397,9 @@ const WeddingInvitationView = ({
         </section>
 
         {/* ===================================================
-            5. COLLAGE SO LE + "My heart belongs to you"
-           =================================================== */}
-        <section className="hydo-editorial-block">
-          <div data-aos="fade-up">
-            <OutlineHeartsRow align="left" />
-          </div>
-
-          <div className="hydo-stagger-pair">
-            <div
-              className="hydo-photo-card hydo-ratio-34 hydo-stagger-left"
-              data-aos="fade-right"
-              onClick={() => openPhotoIfExists(2)}
-            >
-              {renderPhotoSlot(2, 'Xuân Giang & Kiều Chinh')}
-            </div>
-
-            <div
-              className="hydo-photo-card hydo-ratio-34 hydo-stagger-right"
-              data-aos="fade-left"
-              onClick={() => openPhotoIfExists(3)}
-            >
-              {renderPhotoSlot(3, 'Xuân Giang & Kiều Chinh')}
-            </div>
-          </div>
-
-          <div data-aos="fade-up">
-            <OutlineHeartsRow align="right" />
-            <div className="hydo-hand-script hydo-script-right">My heart belongs to you</div>
-          </div>
-        </section>
-
-        {/* ===================================================
-            6. ẢNH CHÂN DUNG + THƠ + 4 Ô ĐẾM NGƯỢC ĐỎ
+            4. THƠ & 4 Ô ĐẾM NGƯỢC ĐỎ
            =================================================== */}
         <section className="hydo-countdown-section" id="countdown">
-          <div
-            className="hydo-countdown-photo"
-            data-aos="fade-up"
-            onClick={() => openPhotoIfExists(4)}
-          >
-            {renderPhotoSlot(4, 'Xuân Giang & Kiều Chinh')}
-          </div>
-
           <div className="hydo-poetic-right" data-aos="fade-up">
             <div>Tôi đố em ngày nào là ngày đẹp nhất?</div>
             <div>Em lắc đầu bảo em chẳng biết đâu</div>
@@ -483,7 +428,7 @@ const WeddingInvitationView = ({
         </section>
 
         {/* ===================================================
-            7. TIMELINE & TƯ GIA NHÀ GÁI
+            5. TIMELINE & TƯ GIA NHÀ GÁI
            =================================================== */}
         <section className="hydo-timeline-section" id="timeline">
           <h2 className="hydo-timeline-heading" data-aos="fade-up">
@@ -599,99 +544,57 @@ const WeddingInvitationView = ({
         </section>
 
         {/* ===================================================
-            8. CHUỖI ẢNH NGHỆ THUẬT & CHỮ VIẾT TAY
+            6. ALBUM ẢNH CƯỚI (NGAY SAU TIMELINE, GỌN ĐẸP)
            =================================================== */}
-        <section className="hydo-best-for-me-wrap" data-aos="fade-up">
-          <div className="hydo-best-photo" onClick={() => openPhotoIfExists(5)}>
-            {renderPhotoSlot(5, 'Xuân Giang & Kiều Chinh')}
+        <section className="hydo-album-section" id="album" data-aos="fade-up">
+          <div className="hydo-album-header">
+            <h2 className="hydo-album-title">ALBUM ẢNH</h2>
+            <div className="hydo-album-sub">My heart belongs to you</div>
+            <OutlineHeartsRow align="center" />
           </div>
-          <div className="hydo-best-script">
-            <div>You are</div>
-            <div>The best</div>
-            <div>For me</div>
-          </div>
-        </section>
 
-        <section className="hydo-botanical-quote-row" data-aos="fade-up">
-          <div className="hydo-left-quote">
-            <div>Anh sẽ luôn yêu em ,</div>
-            <div>điều này — em có thể hỏi lại anh</div>
-            <div>bao nhiêu lần cũng được.</div>
-            <div>Em không thuộc về bất kỳ ai</div>
-            <div>khác, vì em chính là duy nhất của</div>
-            <div>anh 💞</div>
-          </div>
-          <BotanicalBranchTape />
-        </section>
-
-        <section className="hydo-tall-feature-wrap" data-aos="fade-up">
-          <div className="hydo-tall-feature-photo" onClick={() => openPhotoIfExists(6)}>
-            {renderPhotoSlot(6, 'Xuân Giang & Kiều Chinh')}
-          </div>
-          <p className="hydo-tall-caption">
-            Tình yêu chúng mình như suối nguồn qua bốn mùa,<br />
-            lắng đọng thành lời thề đi cùng nhau suốt đời.
-          </p>
-        </section>
-
-        <section className="hydo-duo-grid" data-aos="fade-up">
-          <div className="hydo-photo-card hydo-ratio-34" onClick={() => openPhotoIfExists(7)}>
-            {renderPhotoSlot(7, 'Xuân Giang & Kiều Chinh')}
-          </div>
-          <div className="hydo-photo-card hydo-ratio-34" onClick={() => openPhotoIfExists(8)}>
-            {renderPhotoSlot(8, 'Xuân Giang & Kiều Chinh')}
-          </div>
-        </section>
-
-        <section className="hydo-center-decision-quote" data-aos="fade-up">
-          <div>Trong đời mỗi người,</div>
-          <div>sẽ luôn có một khoảnh khắc</div>
-          <div>cần kiên định với lựa chọn của chính mình</div>
-          <div>một giây phút để nói rằng:</div>
-          <div>“Đây là tôi, và đây là quyết định của tôi.”</div>
-          <div>Khoảnh khắc ấy, chính là hiện tại có bạn bên cạnh. ❤️</div>
-        </section>
-        <div className="hydo-dual-hearts-wrap" data-aos="zoom-in">
-          <DualHeartsIcon />
-        </div>
-
-        <section className="hydo-longtime-wrap" data-aos="fade-up">
-          <div className="hydo-longtime-script">
-            <div>Long time</div>
-            <div>No see</div>
-            <div>See you at</div>
-            <div>Our wedding</div>
-          </div>
-          <div className="hydo-longtime-photo" onClick={() => openPhotoIfExists(9)}>
-            {renderPhotoSlot(9, 'Xuân Giang & Kiều Chinh')}
-          </div>
-        </section>
-
-        <section className="hydo-finale-collage" data-aos="fade-up">
-          <div className="hydo-photo-card hydo-ratio-34" onClick={() => openPhotoIfExists(10)}>
-            {renderPhotoSlot(10, 'Xuân Giang & Kiều Chinh')}
-          </div>
-          <div className="hydo-finale-right-col">
-            <div className="hydo-finale-note">
-              Đã lâu không gặp,<br />hẹn nhau trong ngày<br />cưới nhé!
+          <div className="hydo-album-bento">
+            {/* 2 ảnh dọc nổi bật */}
+            <div className="hydo-album-top-pair">
+              <div className="hydo-photo-card hydo-ratio-34" onClick={() => openPhotoIfExists(2)}>
+                {renderPhotoSlot(2, 'Xuân Giang & Kiều Chinh')}
+              </div>
+              <div className="hydo-photo-card hydo-ratio-34" onClick={() => openPhotoIfExists(3)}>
+                {renderPhotoSlot(3, 'Xuân Giang & Kiều Chinh')}
+              </div>
             </div>
-            <div className="hydo-photo-card hydo-ratio-43" onClick={() => openPhotoIfExists(11)}>
-              {renderPhotoSlot(11, 'Xuân Giang & Kiều Chinh')}
+
+            {/* 1 ảnh ngang toàn chiều rộng */}
+            <div className="hydo-photo-card hydo-album-wide" onClick={() => openPhotoIfExists(4)}>
+              {renderPhotoSlot(4, 'Ánh Nhìn Yêu Thương')}
+            </div>
+
+            {/* Lưới 3 cột gọn cho các ảnh còn lại */}
+            <div className="hydo-album-grid3">
+              {gridIndices.map((slotIdx) => (
+                <div
+                  key={slotIdx}
+                  className="hydo-photo-card hydo-ratio-square"
+                  onClick={() => openPhotoIfExists(slotIdx)}
+                >
+                  {renderPhotoSlot(slotIdx, 'Xuân Giang & Kiều Chinh')}
+                </div>
+              ))}
             </div>
           </div>
-        </section>
 
-        {gallery.length > 0 && (
-          <div className="hydo-album-btn-wrap" data-aos="fade-up">
-            <button type="button" className="hydo-album-btn" onClick={() => setLightboxIdx(0)}>
-              <span>Xem trọn bộ Album ({gallery.length} ảnh)</span>
-              <span>✦</span>
-            </button>
-          </div>
-        )}
+          {gallery.length > 0 && (
+            <div className="hydo-album-btn-wrap">
+              <button type="button" className="hydo-album-btn" onClick={() => setLightboxIdx(0)}>
+                <span>Xem trọn bộ Album ({gallery.length} ảnh)</span>
+                <span>✦</span>
+              </button>
+            </div>
+          )}
+        </section>
 
         {/* ===================================================
-            9. THẺ NỔI R.S.V.P.
+            7. THẺ NỔI R.S.V.P.
            =================================================== */}
         <section className="hydo-floating-card-wrap" id="rsvp" data-aos="fade-up">
           <div className="hydo-elevated-card">
@@ -711,7 +614,7 @@ const WeddingInvitationView = ({
         </section>
 
         {/* ===================================================
-            10. GỬI QUÀ MỪNG CÔ DÂU - CHÚ RỂ
+            8. GỬI QUÀ MỪNG CÔ DÂU - CHÚ RỂ
            =================================================== */}
         <section className="hydo-gift-section" id="gift" data-aos="fade-up">
           <h2 className="hydo-gift-heading">GỬI QUÀ MỪNG CÔ DÂU - CHÚ RỂ</h2>
@@ -730,7 +633,7 @@ const WeddingInvitationView = ({
         </section>
 
         {/* ===================================================
-            11. THANK YOU FOOTER
+            9. THANK YOU FOOTER
            =================================================== */}
         <footer className="hydo-thankyou-footer" id="thankyou" data-aos="fade-up">
           <ThankYouCoupleIllustration />
