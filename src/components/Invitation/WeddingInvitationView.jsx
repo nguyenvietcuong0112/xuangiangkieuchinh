@@ -304,7 +304,7 @@ const WeddingInvitationView = ({
           </div>
 
           <div className="hydo-ceremony-time" data-aos="fade-up">
-            15:00, THỨ 2
+            13:00, THỨ 2
           </div>
 
           <div className="hydo-big-date-row" data-aos="zoom-in">
@@ -382,7 +382,7 @@ const WeddingInvitationView = ({
                       day === 27
                         ? '27/12/2026: Tiệc Cưới Nhà Gái & Nhà Trai (16:30)'
                         : day === 28
-                        ? '28/12/2026: Lễ Ăn Hỏi (08:00) & Lễ Thành Hôn (15:00)'
+                        ? '28/12/2026: Lễ Ăn Hỏi (08:00) & Lễ Thành Hôn (13:00)'
                         : undefined
                     }
                   >
@@ -462,31 +462,31 @@ const WeddingInvitationView = ({
                 <span className="hydo-tl-pin">♥</span>
               </div>
               <div className="hydo-tl-right">
-                <strong>Lễ ăn hỏi: tư gia nhà gái</strong>
+                <strong>Lễ ăn hỏi (tư gia nhà gái)</strong>
               </div>
             </div>
 
             <div className="hydo-timeline-row">
               <div className="hydo-tl-left">
-                <span className="tl-time">09:30</span>
+                <span className="tl-time">09:00</span>
               </div>
               <div className="hydo-tl-axis">
                 <span className="hydo-tl-pin">•</span>
               </div>
               <div className="hydo-tl-right">
-                <strong>Tiệc</strong>
+                <strong>Làm lễ xin dâu (tư gia nhà gái)</strong>
               </div>
             </div>
 
             <div className="hydo-timeline-row">
               <div className="hydo-tl-left">
-                <span className="tl-time">12:00</span>
+                <span className="tl-time">11:00</span>
               </div>
               <div className="hydo-tl-axis">
                 <span className="hydo-tl-pin">•</span>
               </div>
               <div className="hydo-tl-right">
-                <strong>Lễ xin dâu (tư gia nhà gái)</strong>
+                <strong>Đưa dâu về nhà trai</strong>
               </div>
             </div>
 
@@ -495,22 +495,10 @@ const WeddingInvitationView = ({
                 <span className="tl-time">13:00</span>
               </div>
               <div className="hydo-tl-axis">
-                <span className="hydo-tl-pin">•</span>
-              </div>
-              <div className="hydo-tl-right">
-                <strong>Đưa dâu về Thái Nguyên</strong>
-              </div>
-            </div>
-
-            <div className="hydo-timeline-row">
-              <div className="hydo-tl-left">
-                <span className="tl-time">15:00</span>
-              </div>
-              <div className="hydo-tl-axis">
                 <span className="hydo-tl-pin">✿</span>
               </div>
               <div className="hydo-tl-right">
-                <strong>Lễ thành hôn</strong>
+                <strong>Làm lễ thành hôn</strong>
                 <span className="tl-sub">Tại tư gia nhà trai — Xóm Đại Lễ, Phú Bình, Thái Nguyên</span>
               </div>
             </div>

@@ -107,7 +107,7 @@ export const RsvpModal = ({ isOpen, onClose, scriptUrl, defaultGuestName = '' })
                     onClick={() => setAttendance('trai')}
                   >
                     <strong>👑 Tiệc &amp; Lễ Nhà Trai</strong>
-                    <span>CN 27.12 (16:30) • T2 28.12 (15:00) — Phú Bình, Thái Nguyên</span>
+                    <span>CN 27.12 (16:30) • T2 28.12 (13:00) — Phú Bình, Thái Nguyên</span>
                   </button>
                   <button
                     type="button"

@@ -62,18 +62,18 @@ export const DEFAULT_INVITATION_DATA = {
           desc: 'Cử hành Lễ Ăn Hỏi tại Tư gia Nhà Gái',
         },
         {
-          time: '09:30 (T2)',
-          title: 'Tiệc Tại Tư Gia Nhà Gái',
-          desc: 'Dùng tiệc thân mật cùng gia đình hai họ tại Tư gia Nhà Gái',
+          time: '09:00 (T2)',
+          title: 'Làm Lễ Xin Dâu',
+          desc: 'Cử hành Lễ Xin Dâu tại Tư gia Nhà Gái',
         },
         {
-          time: '12:00 (T2)',
-          title: 'Lễ Xin Dâu & Đưa Dâu (13:00)',
-          desc: '12:00 Lễ Xin Dâu tại Tư gia Nhà Gái • 13:00 Đưa dâu về Thái Nguyên',
+          time: '11:00 (T2)',
+          title: 'Đưa Dâu Về Nhà Trai',
+          desc: 'Đoàn xe hoa đưa dâu về Tư gia Nhà Trai tại Thái Nguyên',
         },
       ],
     },
-    // Nhà Trai: Tiệc cưới (16:30 CN 27/12/2026) & Lễ Thành Hôn (15:00 T2 28/12/2026)
+    // Nhà Trai: Tiệc cưới (16:30 CN 27/12/2026) & Lễ Thành Hôn (13:00 T2 28/12/2026)
     day2: {
       key: 'trai',
       badge: '👑 TIỆC CƯỚI & LỄ THÀNH HÔN',
@@ -81,7 +81,7 @@ export const DEFAULT_INVITATION_DATA = {
       solarDate: '27 & 28.12.2026',
       lunarDate: '19 & 20.11 năm Bính Ngọ',
       dayOfWeek: 'CN & Thứ 2',
-      targetDate: '2026-12-28T15:00:00+07:00',
+      targetDate: '2026-12-28T13:00:00+07:00',
       venueName: 'Tư Gia Nhà Trai',
       venueAddress: 'Xóm Đại Lễ, xã Phú Bình, thành phố Thái Nguyên',
       mapEmbedQuery: 'Nhà văn hóa xóm Đại Lễ, Phú Bình, Thái Nguyên',
@@ -97,16 +97,16 @@ export const DEFAULT_INVITATION_DATA = {
         {
           time: '08:00 (T2)',
           title: 'Lễ Ăn Hỏi & Lễ Xin Dâu (Thứ Hai 28.12)',
-          desc: '08:00 Lễ Ăn Hỏi • 09:30 Tiệc • 12:00 Lễ Xin Dâu tại Tư gia Nhà Gái',
+          desc: '08:00 Lễ Ăn Hỏi • 09:00 Làm Lễ Xin Dâu tại Tư gia Nhà Gái',
         },
         {
-          time: '13:00 (T2)',
-          title: 'Đưa Dâu Về Thái Nguyên',
+          time: '11:00 (T2)',
+          title: 'Đưa Dâu Về Nhà Trai',
           desc: 'Đoàn xe hoa khởi hành đưa cô dâu Kiều Chinh về Tư gia Nhà Trai tại Thái Nguyên',
         },
         {
-          time: '15:00 (T2)',
-          title: 'Lễ Thành Hôn',
+          time: '13:00 (T2)',
+          title: 'Làm Lễ Thành Hôn',
           desc: 'Cử hành Lễ Thành Hôn tại Tư gia Nhà Trai (nhằm ngày 20 tháng 11 năm Bính Ngọ)',
         },
       ],
