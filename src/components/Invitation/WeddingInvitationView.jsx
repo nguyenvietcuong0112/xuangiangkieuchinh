@@ -163,7 +163,6 @@ const WeddingInvitationView = ({
   };
 
   const calendarPhoto = gallery[1]?.url;
-  const gridIndices = [5, 6, 7, 8, 9, 10, 11, 1, 0];
 
   return (
     <div className="hydo-public-root">
@@ -544,7 +543,7 @@ const WeddingInvitationView = ({
         </section>
 
         {/* ===================================================
-            6. ALBUM ẢNH CƯỚI (NGAY SAU TIMELINE, GỌN ĐẸP)
+            6. ALBUM ẢNH CƯỚI (DẠNG THU GỌN — BẤM VÀO XEM FULL)
            =================================================== */}
         <section className="hydo-album-section" id="album" data-aos="fade-up">
           <div className="hydo-album-header">
@@ -553,40 +552,44 @@ const WeddingInvitationView = ({
             <OutlineHeartsRow align="center" />
           </div>
 
-          <div className="hydo-album-bento">
-            {/* 2 ảnh dọc nổi bật */}
-            <div className="hydo-album-top-pair">
-              <div className="hydo-photo-card hydo-ratio-34" onClick={() => openPhotoIfExists(2)}>
-                {renderPhotoSlot(2, 'Xuân Giang & Kiều Chinh')}
-              </div>
-              <div className="hydo-photo-card hydo-ratio-34" onClick={() => openPhotoIfExists(3)}>
+          <div className="hydo-album-preview-grid">
+            <div
+              className="hydo-photo-card"
+              style={{ height: '100%' }}
+              onClick={() => openPhotoIfExists(2)}
+            >
+              {renderPhotoSlot(2, 'Xuân Giang & Kiều Chinh')}
+            </div>
+
+            <div className="hydo-album-preview-side">
+              <div
+                className="hydo-photo-card"
+                style={{ height: '100%' }}
+                onClick={() => openPhotoIfExists(3)}
+              >
                 {renderPhotoSlot(3, 'Xuân Giang & Kiều Chinh')}
               </div>
-            </div>
 
-            {/* 1 ảnh ngang toàn chiều rộng */}
-            <div className="hydo-photo-card hydo-album-wide" onClick={() => openPhotoIfExists(4)}>
-              {renderPhotoSlot(4, 'Ánh Nhìn Yêu Thương')}
-            </div>
-
-            {/* Lưới 3 cột gọn cho các ảnh còn lại */}
-            <div className="hydo-album-grid3">
-              {gridIndices.map((slotIdx) => (
-                <div
-                  key={slotIdx}
-                  className="hydo-photo-card hydo-ratio-square"
-                  onClick={() => openPhotoIfExists(slotIdx)}
-                >
-                  {renderPhotoSlot(slotIdx, 'Xuân Giang & Kiều Chinh')}
-                </div>
-              ))}
+              <div
+                className="hydo-photo-card hydo-album-more-tile"
+                style={{ height: '100%' }}
+                onClick={() => openPhotoIfExists(4)}
+              >
+                {renderPhotoSlot(4, 'Ánh Nhìn Yêu Thương')}
+                {gallery.length > 3 && (
+                  <div className="hydo-album-more-overlay">
+                    <strong>+{gallery.length - 3} ảnh</strong>
+                    <span>Chạm để xem</span>
+                  </div>
+                )}
+              </div>
             </div>
           </div>
 
           {gallery.length > 0 && (
             <div className="hydo-album-btn-wrap">
               <button type="button" className="hydo-album-btn" onClick={() => setLightboxIdx(0)}>
-                <span>Xem trọn bộ Album ({gallery.length} ảnh)</span>
+                <span>Xem toàn bộ Album ({gallery.length} ảnh)</span>
                 <span>✦</span>
               </button>
             </div>

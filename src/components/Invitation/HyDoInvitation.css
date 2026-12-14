@@ -1115,30 +1115,48 @@ body.is-invitation-mode textarea {
   margin-top: 2px;
 }
 
-.hydo-album-bento {
+.hydo-album-preview-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 8px;
+  height: 240px;
+}
+
+.hydo-album-preview-side {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 8px;
+  height: 240px;
+}
+
+.hydo-album-more-tile {
+  position: relative;
+}
+
+.hydo-album-more-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(24, 24, 27, 0.52);
+  color: #ffffff;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-family: var(--font-quicksand);
+  font-weight: 600;
+  pointer-events: none;
 }
 
-.hydo-album-top-pair {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
+.hydo-album-more-overlay strong {
+  font-size: 20px;
+  line-height: 1.1;
 }
 
-.hydo-album-wide {
-  aspect-ratio: 16 / 10;
-}
-
-.hydo-album-grid3 {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 6px;
-}
-
-.hydo-ratio-square {
-  aspect-ratio: 1 / 1;
+.hydo-album-more-overlay span {
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  opacity: 0.92;
 }
 
 .hydo-album-btn {
