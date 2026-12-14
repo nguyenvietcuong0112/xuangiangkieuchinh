@@ -435,13 +435,22 @@ const WeddingInvitationView = ({
           </h2>
 
           <div className="hydo-timeline-track-wrap" data-aos="fade-up">
+            <div className="hydo-timeline-row is-day-header">
+              <div className="hydo-tl-left" />
+              <div className="hydo-tl-axis">
+                <span className="hydo-tl-pin">♥</span>
+              </div>
+              <div className="hydo-tl-right">
+                <span className="hydo-tl-day-title">Ngày 27/12/2026</span>
+              </div>
+            </div>
+
             <div className="hydo-timeline-row">
               <div className="hydo-tl-left">
-                <span className="tl-date">Ngày 27/12/2026</span>
                 <span className="tl-time">16:30</span>
               </div>
               <div className="hydo-tl-axis">
-                <span className="hydo-tl-pin">♥</span>
+                <span className="hydo-tl-pin">•</span>
               </div>
               <div className="hydo-tl-right">
                 <strong>Tiệc nhà Gái: Tiệc cưới Tiến Phát</strong>
@@ -453,13 +462,22 @@ const WeddingInvitationView = ({
               </div>
             </div>
 
+            <div className="hydo-timeline-row is-day-header">
+              <div className="hydo-tl-left" />
+              <div className="hydo-tl-axis">
+                <span className="hydo-tl-pin">♥</span>
+              </div>
+              <div className="hydo-tl-right">
+                <span className="hydo-tl-day-title">Ngày 28/12/2026</span>
+              </div>
+            </div>
+
             <div className="hydo-timeline-row">
               <div className="hydo-tl-left">
-                <span className="tl-date">Ngày 28/12/2026</span>
                 <span className="tl-time">08:00</span>
               </div>
               <div className="hydo-tl-axis">
-                <span className="hydo-tl-pin">♥</span>
+                <span className="hydo-tl-pin">•</span>
               </div>
               <div className="hydo-tl-right">
                 <strong>Lễ ăn hỏi (tư gia nhà gái)</strong>

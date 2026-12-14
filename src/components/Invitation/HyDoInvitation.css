@@ -815,19 +815,19 @@ body.is-invitation-mode textarea {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 0;
 }
 
 .hydo-timeline-row {
   display: grid;
-  grid-template-columns: 92px 22px 1fr;
+  grid-template-columns: 56px 24px 1fr;
   align-items: start;
-  gap: 6px;
+  gap: 8px;
 }
 
 .hydo-tl-left {
   text-align: right;
-  padding-right: 4px;
+  padding-right: 2px;
   font-family: var(--font-serif);
   font-size: 14.5px;
   font-weight: 500;
@@ -835,18 +835,13 @@ body.is-invitation-mode textarea {
   line-height: 1.45;
 }
 
-.hydo-tl-left .tl-date {
-  font-family: var(--font-serif);
-  font-size: 14.5px;
-  font-weight: 600;
-  color: var(--hd-red);
-  display: block;
-}
-
 .hydo-tl-left .tl-time {
-  font-size: 13px;
+  display: block;
+  font-size: 14px;
   color: #52525b;
-  font-weight: 500;
+  font-weight: 600;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
 }
 
 .hydo-tl-axis {
@@ -861,9 +856,9 @@ body.is-invitation-mode textarea {
   content: '';
   width: 2px;
   flex: 1;
-  min-height: 26px;
-  background: linear-gradient(to bottom, #b91c1c, rgba(185, 28, 28, 0.35));
-  margin-top: 3px;
+  min-height: 18px;
+  background: linear-gradient(to bottom, #b91c1c, rgba(185, 28, 28, 0.45));
+  margin-top: 2px;
 }
 
 .hydo-timeline-row:last-child .hydo-tl-axis::after {
@@ -872,7 +867,11 @@ body.is-invitation-mode textarea {
 
 .hydo-tl-pin {
   font-size: 14px;
-  line-height: 1;
+  line-height: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   color: var(--hd-red);
 }
 
@@ -882,7 +881,37 @@ body.is-invitation-mode textarea {
   font-weight: 500;
   line-height: 1.45;
   color: #27272a;
-  padding-left: 4px;
+  padding-left: 2px;
+  padding-bottom: 14px;
+}
+
+.hydo-timeline-row.is-day-header .hydo-tl-right {
+  padding-bottom: 10px;
+}
+
+.hydo-timeline-row.is-day-header:not(:first-child) .hydo-tl-axis::before {
+  content: '';
+  width: 2px;
+  height: 8px;
+  background: rgba(185, 28, 28, 0.45);
+  margin-bottom: 2px;
+}
+
+.hydo-timeline-row.is-day-header:not(:first-child) .hydo-tl-right {
+  padding-top: 6px;
+}
+
+.hydo-tl-day-title {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--hd-red);
+  line-height: 22px;
+}
+
+.hydo-timeline-row:last-child .hydo-tl-right {
+  padding-bottom: 0;
 }
 
 .hydo-tl-right strong {
