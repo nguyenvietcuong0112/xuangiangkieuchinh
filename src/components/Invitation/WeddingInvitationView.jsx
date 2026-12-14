@@ -241,7 +241,7 @@ const WeddingInvitationView = ({
            =================================================== */}
         <header className="hydo-hero">
           <h1 className="hydo-save-title" data-aos="fade-up">
-            SAVE THE DATE
+            Save the date
           </h1>
 
           <div className="hydo-save-meta" data-aos="fade-up" data-aos-delay="80">

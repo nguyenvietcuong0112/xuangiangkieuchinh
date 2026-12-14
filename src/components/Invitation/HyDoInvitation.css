@@ -20,6 +20,7 @@
   --font-quicksand: 'Quicksand', 'Inter', sans-serif;
   --font-display-serif: 'Viaoda Libre', 'Cormorant Garamond', Georgia, serif;
   --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-calligraphy: 'Imperial Script', cursive;
   --font-hand: 'Sacramento', cursive;
   --font-thankyou: 'Just Me Again Down Here', cursive;
 }
@@ -175,13 +176,13 @@ body.is-invitation-mode textarea {
 }
 
 .hydo-save-title {
-  font-family: var(--font-sans);
-  font-size: 27px;
+  font-family: var(--font-calligraphy);
+  font-size: 42px;
   font-weight: 400;
   letter-spacing: 0.01em;
   color: #16161b;
   margin: 0;
-  line-height: 1.15;
+  line-height: 1.08;
 }
 
 .hydo-save-meta {
@@ -203,14 +204,14 @@ body.is-invitation-mode textarea {
 }
 
 .hydo-couple-line {
-  margin-top: 18px;
-  margin-bottom: 14px;
-  padding-left: 12px;
-  font-family: var(--font-quicksand);
-  font-size: 18px;
-  font-weight: 500;
-  color: #1f1f27;
-  letter-spacing: 0.01em;
+  margin-top: 14px;
+  margin-bottom: 12px;
+  padding-left: 8px;
+  font-family: var(--font-calligraphy);
+  font-size: 32px;
+  font-weight: 400;
+  color: #16161b;
+  line-height: 1.2;
 }
 
 .hydo-couple-line .hydo-amp {
@@ -741,14 +742,14 @@ body.is-invitation-mode textarea {
 }
 
 .hydo-poetic-right {
-  margin-top: 18px;
-  padding-right: 8px;
-  text-align: right;
-  font-family: var(--font-quicksand);
-  font-size: 13.5px;
-  font-weight: 500;
-  line-height: 1.95;
-  color: #3f3f46;
+  margin-top: 22px;
+  padding: 0 8px;
+  text-align: center;
+  font-family: var(--font-calligraphy);
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 1.48;
+  color: var(--hd-red);
 }
 
 .hydo-countdown-boxes {
@@ -795,8 +796,8 @@ body.is-invitation-mode textarea {
 
 .hydo-timeline-heading {
   text-align: center;
-  font-family: var(--font-display-serif);
-  font-size: 31px;
+  font-family: var(--font-serif);
+  font-size: 32px;
   font-weight: 400;
   letter-spacing: 0.08em;
   color: #1f1f27;
@@ -820,8 +821,9 @@ body.is-invitation-mode textarea {
 .hydo-tl-left {
   text-align: right;
   padding-right: 4px;
-  font-family: var(--font-quicksand);
-  font-size: 13px;
+  font-family: var(--font-serif);
+  font-size: 14.5px;
+  font-weight: 500;
   color: #27272a;
   line-height: 1.45;
 }
@@ -868,9 +870,10 @@ body.is-invitation-mode textarea {
 }
 
 .hydo-tl-right {
-  font-family: var(--font-quicksand);
-  font-size: 13px;
-  line-height: 1.5;
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.45;
   color: #27272a;
   padding-left: 4px;
 }
@@ -883,7 +886,7 @@ body.is-invitation-mode textarea {
 .hydo-tl-right .tl-sub {
   display: block;
   color: #52525b;
-  font-size: 12px;
+  font-size: 13.5px;
   margin-top: 2px;
 }
 
