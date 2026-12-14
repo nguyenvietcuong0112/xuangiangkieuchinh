@@ -10,7 +10,7 @@ import {
 } from './HyDoIllustrations';
 import {
   RsvpModal,
-  WishesModal,
+  InlineWishesCard,
   GiftModal,
   AlbumLightbox,
 } from './HyDoModals';
@@ -19,7 +19,7 @@ import './HyDoInvitation.css';
 /**
  * WeddingInvitationView:
  * Giao diện "Hỷ Đỏ Nền Trắng" gọn gàng theo preview cho Xuân Giang & Kiều Chinh (27–28.12.2026).
- * Bố cục: Save the date Hero → Nhà Trai/Gái & Lễ Thành Hôn → Lịch → Thơ & Đếm ngược → Timeline → Album Ảnh → RSVP → Hộp Quà → Thank You.
+ * Bố cục: Save the date Hero → Nhà Trai/Gái & Lễ Thành Hôn → Lịch → Thơ & Đếm ngược → Timeline → Album Ảnh → RSVP → Lời Chúc → Hộp Quà → Thank You.
  */
 const WeddingInvitationView = ({
   invitationData,
@@ -39,7 +39,6 @@ const WeddingInvitationView = ({
   });
 
   const [rsvpOpen, setRsvpOpen] = useState(false);
-  const [wishesOpen, setWishesOpen] = useState(false);
   const [giftOpen, setGiftOpen] = useState(false);
   const [lightboxIdx, setLightboxIdx] = useState(null);
 
@@ -205,8 +204,10 @@ const WeddingInvitationView = ({
         <button
           type="button"
           className="hydo-tool-fab"
-          onClick={() => setWishesOpen(true)}
-          title="Gửi lời chúc"
+          onClick={() =>
+            document.getElementById('wishes')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+          }
+          title="Đi tới khung lời chúc"
           aria-label="Sổ lưu bút lời chúc"
         >
           💌
@@ -623,6 +624,14 @@ const WeddingInvitationView = ({
         </section>
 
         {/* ===================================================
+            7B. KHUNG LỜI CHÚC TRỰC TIẾP (SỔ LƯU BÚT)
+           =================================================== */}
+        <InlineWishesCard
+          scriptUrl={invitationData.wishesScriptUrl}
+          defaultGuestName={guestName}
+        />
+
+        {/* ===================================================
             8. GỬI QUÀ MỪNG CÔ DÂU - CHÚ RỂ
            =================================================== */}
         <section className="hydo-gift-section" id="gift" data-aos="fade-up">
@@ -659,11 +668,6 @@ const WeddingInvitationView = ({
         onClose={() => setRsvpOpen(false)}
         scriptUrl={invitationData.wishesScriptUrl}
         defaultGuestName={guestName}
-      />
-      <WishesModal
-        isOpen={wishesOpen}
-        onClose={() => setWishesOpen(false)}
-        scriptUrl={invitationData.wishesScriptUrl}
       />
       <GiftModal
         isOpen={giftOpen}

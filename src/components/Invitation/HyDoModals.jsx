@@ -182,25 +182,36 @@ export const RsvpModal = ({ isOpen, onClose, scriptUrl, defaultGuestName = '' })
   );
 };
 
-export const WishesModal = ({ isOpen, onClose, scriptUrl }) => {
+export const InlineWishesCard = ({ scriptUrl, defaultGuestName = '' }) => {
   const [wishes, setWishes] = useState([]);
-  const [name, setName] = useState('');
+  const [loading, setLoading] = useState(Boolean(scriptUrl));
+  const [name, setName] = useState(defaultGuestName);
   const [message, setMessage] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  const [sentNotice, setSentNotice] = useState(false);
 
   useEffect(() => {
-    if (!isOpen || !scriptUrl) return;
+    if (!scriptUrl) {
+      setLoading(false);
+      return;
+    }
+    let cancelled = false;
+    setLoading(true);
     fetch(scriptUrl)
       .then((r) => r.json())
       .then((json) => {
-        if (json?.status === 'success' && Array.isArray(json.data)) {
+        if (!cancelled && json?.status === 'success' && Array.isArray(json.data)) {
           setWishes(json.data);
         }
       })
-      .catch(() => {});
-  }, [isOpen, scriptUrl]);
-
-  if (!isOpen) return null;
+      .catch(() => {})
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [scriptUrl]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -215,8 +226,10 @@ export const WishesModal = ({ isOpen, onClose, scriptUrl }) => {
     };
 
     setWishes((prev) => [newWish, ...prev]);
-    setName('');
+    setName(defaultGuestName);
     setMessage('');
+    setSentNotice(true);
+    setTimeout(() => setSentNotice(false), 3200);
 
     if (scriptUrl) {
       try {
@@ -233,18 +246,17 @@ export const WishesModal = ({ isOpen, onClose, scriptUrl }) => {
     setSubmitting(false);
   };
 
-  return createPortal(
-    <div className="hydo-modal-backdrop" onClick={onClose}>
-      <div className="hydo-modal-dialog" onClick={(e) => e.stopPropagation()}>
-        <button type="button" className="hydo-modal-close" onClick={onClose} aria-label="Đóng">
-          ✕
-        </button>
+  return (
+    <section className="hydo-wishes-section" id="wishes" data-aos="fade-up">
+      <div className="hydo-elevated-card hydo-wishes-card">
+        <div className="hydo-rsvp-kicker">GUESTBOOK</div>
+        <h2 className="hydo-rsvp-title">Sổ Lưu Bút Yêu Thương</h2>
+        <p className="hydo-rsvp-desc" style={{ marginBottom: 18 }}>
+          Gửi lời chúc phúc tốt đẹp nhất đến Xuân Giang &amp; Kiều Chinh
+        </p>
 
-        <h3 className="hydo-modal-title">Sổ Lưu Bút Yêu Thương</h3>
-        <p className="hydo-modal-sub">Gửi lời chúc phúc đến Xuân Giang &amp; Kiều Chinh</p>
-
-        <form onSubmit={handleSubmit}>
-          <div className="hydo-form-group">
+        <form onSubmit={handleSubmit} className="hydo-wishes-form">
+          <div className="hydo-form-group" style={{ marginBottom: 10 }}>
             <input
               type="text"
               required
@@ -254,7 +266,7 @@ export const WishesModal = ({ isOpen, onClose, scriptUrl }) => {
               onChange={(e) => setName(e.target.value)}
             />
           </div>
-          <div className="hydo-form-group">
+          <div className="hydo-form-group" style={{ marginBottom: 12 }}>
             <textarea
               rows={2}
               required
@@ -264,14 +276,26 @@ export const WishesModal = ({ isOpen, onClose, scriptUrl }) => {
               onChange={(e) => setMessage(e.target.value)}
             />
           </div>
-          <button type="submit" className="hydo-coral-btn" style={{ width: '100%' }} disabled={submitting}>
-            💌 Gửi lời chúc
+          <button
+            type="submit"
+            className="hydo-coral-btn"
+            style={{ width: '100%' }}
+            disabled={submitting || !name.trim() || !message.trim()}
+          >
+            {submitting ? 'Đang gửi...' : '💌 Gửi lời chúc'}
           </button>
+          {sentNotice && (
+            <div className="hydo-wish-sent-toast">✓ Đã gửi lời chúc của bạn! Cảm ơn bạn thật nhiều.</div>
+          )}
         </form>
 
         <div className="hydo-wishes-list">
-          {wishes.length === 0 ? (
-            <p className="hydo-modal-sub" style={{ textAlign: 'center', margin: '10px 0 0' }}>
+          {loading && wishes.length === 0 ? (
+            <p className="hydo-modal-sub" style={{ textAlign: 'center', margin: '8px 0 0' }}>
+              Đang tải lời chúc...
+            </p>
+          ) : wishes.length === 0 ? (
+            <p className="hydo-modal-sub" style={{ textAlign: 'center', margin: '8px 0 0' }}>
               Chưa có lời chúc nào. Hãy là người đầu tiên gửi lời chúc phúc!
             </p>
           ) : (
@@ -287,8 +311,7 @@ export const WishesModal = ({ isOpen, onClose, scriptUrl }) => {
           )}
         </div>
       </div>
-    </div>,
-    document.body
+    </section>
   );
 };
 
